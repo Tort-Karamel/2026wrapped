@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171225">
+  <meta name="description" content="An unnecessarily detailed report about a year of friendship.">
+  <title>Our Unnecessarily Detailed Friendship Report</title>
+  <style>
+    :root{--white:#fff;--muted:#ffffffbd;--ink:#171225;--lime:#d8ff69;--pink:#f3a8de}
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;background:#100d18;color:#fff;font-family:Arial,Helvetica,sans-serif}
+    body{min-height:100vh;display:grid;place-items:center;padding:14px;overflow:hidden}
+    button{font:700 13px/1 system-ui,sans-serif;cursor:pointer;border:0;border-radius:999px;padding:15px 19px;color:#fff;background:#ffffff25;transition:transform .2s,background .2s}
+    button:hover{transform:translateY(-2px);background:#ffffff3c}
+    button:focus-visible{outline:2px solid white;outline-offset:4px}
+    button:disabled{opacity:.55;cursor:default;transform:none}
+    #app{width:min(100%,520px);height:min(900px,calc(100dvh - 28px));min-height:620px;position:relative;border-radius:30px;overflow:hidden;box-shadow:0 26px 90px #0009;background:#34245d;transition:background .6s ease}
+    #app:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 90% 10%,#ffffff22,transparent 28%),radial-gradient(circle at 10% 90%,#00000022,transparent 38%)}
+    .progress{position:absolute;z-index:5;top:18px;left:18px;right:18px;display:flex;gap:4px}
+    .progress span{height:4px;flex:1;border-radius:4px;background:#ffffff45;overflow:hidden}
+    .progress span.done{background:#fff}
+    .progress span.current{background:linear-gradient(90deg,#ffffff,#ffffff50)}
+    .top-controls{position:absolute;z-index:7;top:32px;right:19px}
+    .music-button{font-size:11px;padding:9px 12px;background:#130d2080;backdrop-filter:blur(10px)}
+    .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:82px clamp(24px,7vw,42px) 92px;overflow-y:auto;scrollbar-width:none}
+    .slide::-webkit-scrollbar{display:none}
+    .eyebrow{font-size:10px;font-weight:800;letter-spacing:.23em;text-transform:uppercase;color:#ffffffc9;line-height:1.5;margin-bottom:20px;opacity:0;animation:fadeUp .65s .08s forwards}
+    .headline{font-size:clamp(38px,10vw,66px);font-weight:900;letter-spacing:-.065em;line-height:.98;margin:0 0 18px;max-width:100%;opacity:0;animation:fadeUp .75s .22s forwards}
+    .subtitle{font-size:clamp(15px,4.2vw,19px);line-height:1.45;color:#ffffffdb;margin:0;max-width:410px;opacity:0;animation:fadeUp .7s .65s forwards}
+    .cover-title{font-size:clamp(48px,12vw,76px);letter-spacing:-.075em;line-height:.9}
+    .cover-stamp{display:inline-flex;align-self:flex-start;margin-top:30px;padding:9px 12px;border:1px solid #ffffff77;border-radius:5px;font:800 10px system-ui,sans-serif;letter-spacing:.18em;transform:rotate(-4deg);opacity:0;animation:fadeUp .7s .95s forwards}
+    .big-number{display:block;font-size:clamp(84px,25vw,154px);font-weight:950;letter-spacing:-.09em;line-height:.88;margin:12px 0 18px;opacity:0;transform:translateY(22px) scale(.97);animation:numberIn .95s .55s cubic-bezier(.16,.75,.2,1) forwards;font-variant-numeric:tabular-nums}
+    .metric-label{font-size:clamp(23px,6vw,34px);font-weight:850;letter-spacing:-.045em;line-height:1.08;max-width:400px;opacity:0;animation:fadeUp .7s .85s forwards}
+    .comment{font-size:15px;line-height:1.5;color:#ffffffd5;margin-top:19px;max-width:370px;opacity:0;animation:fadeUp .7s 1.12s forwards}
+    .micro{font:10px/1.5 system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#ffffffad;margin-top:25px;opacity:0;animation:fadeUp .6s 1.35s forwards}
+    .split-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 0}
+    .split-card{padding:17px 15px;border:1px solid #ffffff55;border-radius:18px;background:#ffffff12;backdrop-filter:blur(5px);opacity:0;animation:fadeUp .7s .55s forwards}
+    .split-card:last-child{animation-delay:.95s}
+    .split-number{font-size:clamp(54px,14vw,84px);font-weight:950;letter-spacing:-.08em;line-height:1;font-variant-numeric:tabular-nums}
+    .split-label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:8px;color:#ffffffd9}
+    .split-comment{font-size:14px;line-height:1.45;color:#ffffffd9;margin-top:20px;opacity:0;animation:fadeUp .7s 1.3s forwards}
+    .status-line{font-size:clamp(22px,6vw,33px);font-weight:850;letter-spacing:-.04em;line-height:1.2;margin:10px 0;opacity:0;animation:fadeUp .7s .6s forwards}
+    .status-line + .status-line{animation-delay:.9s}
+    .status-line + .status-line + .status-line{animation-delay:1.2s}
+    .accent{color:var(--lime)}
+    .emoji-row{font-size:31px;letter-spacing:7px;margin-top:22px;opacity:0;animation:fadeUp .7s 1.2s forwards}
+    .action-wrap{margin-top:22px;opacity:0;animation:fadeUp .6s 1.35s forwards}
+    .payment-button{background:#171225;color:#fff;padding:13px 18px}
+    .payment-reply{display:none;margin-top:13px;padding:14px 15px;border:1px dashed #ffffff9c;border-radius:14px;background:#ffffff18;font-size:13px;line-height:1.45;animation:fadeUp .35s forwards}
+    .payment-reply.visible{display:block}
+    .award{font-size:clamp(30px,8vw,49px);font-weight:950;letter-spacing:-.06em;line-height:1.04;opacity:0;animation:fadeUp .8s .7s forwards}
+    .award-highlight{display:inline-block;color:#ffe7a4}
+    .prediction-list{display:grid;gap:12px;margin-top:18px}
+    .prediction{font-size:16px;line-height:1.35;padding:12px 14px;border-left:3px solid #ffffffb0;background:#ffffff12;border-radius:0 12px 12px 0;opacity:0;animation:fadeUp .55s forwards}
+    .prediction:nth-child(1){animation-delay:.5s}.prediction:nth-child(2){animation-delay:.72s}.prediction:nth-child(3){animation-delay:.94s}.prediction:nth-child(4){animation-delay:1.16s}
+    .photo-frame{width:min(57vw,215px);height:min(65vw,245px);border:3px solid #ffffffc9;border-radius:18px;overflow:hidden;box-shadow:0 18px 45px #0005;margin:0 auto 20px;transform:rotate(-2deg);background:#ffffff17;opacity:0;animation:fadeUp .8s .18s forwards}
+    .photo-frame img{width:100%;height:100%;object-fit:cover;display:block}
+    .photo-placeholder{width:100%;height:100%;display:grid;place-items:center;padding:18px;text-align:center;font:12px/1.5 system-ui,sans-serif;color:#fff}
+    .letter-panel{width:100%;max-width:430px;max-height:38vh;overflow:auto;white-space:pre-wrap;text-align:left;background:#fff9ed;color:#554451;border-radius:5px;padding:22px 21px;box-shadow:0 18px 45px #0004;font:15px/1.75 Georgia,serif;margin:0 auto;opacity:0;animation:fadeUp .8s .75s forwards}
+    .letter-title{text-align:center;font:italic 25px Georgia,serif;color:#8a5570;margin:0 0 15px;opacity:0;animation:fadeUp .7s .55s forwards}
+    .nav{position:absolute;z-index:6;bottom:19px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .nav button{min-width:104px}
+    .nav .next{background:#fff;color:#171225}
+    .nav .next:hover{background:#f5efdf}
+    .nav .back{background:#17122555}
+    .swipe-hint{position:absolute;bottom:29px;left:0;right:0;text-align:center;pointer-events:none;font:9px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ffffff8a}
+    .toast{position:absolute;z-index:10;left:50%;bottom:80px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 40px);padding:12px 15px;background:#171225;border:1px solid #ffffff55;border-radius:14px;font-size:12px;line-height:1.4;box-shadow:0 10px 30px #0007;opacity:0;pointer-events:none;transition:opacity .2s}
+    .toast.show{opacity:1}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes numberIn{0%{opacity:0;transform:translateY(24px) scale(.94);filter:blur(9px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:blur(0)}}
+    @media(max-width:390px){#app{min-height:580px}.slide{padding-left:22px;padding-right:22px}.split-card{padding:14px 11px}.split-label{font-size:10px}.nav button{min-width:92px;padding:13px 14px}}
+    @media(max-height:700px){#app{height:calc(100dvh - 18px);min-height:550px}.slide{padding-top:65px;padding-bottom:78px}.big-number{font-size:clamp(72px,20vh,125px)}.photo-frame{height:150px;width:125px}.letter-panel{max-height:30vh}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div id="app" aria-live="polite"></div>
+  <audio id="backgroundMusic" src="music.mp3" loop preload="none"></audio>
+  <script>
+    /* PERSONALIZE THIS OBJECT. Keep photo.jpg and music.mp3 in this wrapped/ folder. */
+    const config = {
+      photo: 'photo.jpg',
+      music: 'music.mp3',
+      letter: `Dear [her name],\n\nWrite your personal letter here.\n\nHappy New Year!`,
+      messagesSent: '???',
+      laughingMoments: '∞',
+      disappearances: '???',
+      iceCreamsOwed: 8,
+      meetingsPlanned: 10,
+      meetingsActual: 0,
+      movieNightsPlanned: 15,
+      movieNightsActual: 0,
+      minecraftWorldsCreated: 1,
+      minecraftWorldsBeaten: 0,
+      universitiesChanged: 1
+    };
+
+    const slides = [
+      {type:'cover',bg:'linear-gradient(145deg,#42236f,#231641 72%,#171225)',eyebrow:'2026 · THE UNOFFICIAL REPORT',title:'Our Unnecessarily Detailed Friendship Report',subtitle:'A year of conversations, questionable planning, unpaid ice cream debt, and other important statistics.',stamp:'THE FRIENDSHIP EDITION'},
+      {type:'metric',bg:'linear-gradient(145deg,#b7e84d,#789c2f)',ink:'#19200d',eyebrow:'THE MESSAGE ARCHIVE',number:()=>config.messagesSent,label:'messages sent.',comment:'Some of them were even coherent.',micro:'Communication: questionable. Commitment: consistent.'},
+      {type:'metric',bg:'linear-gradient(145deg,#e7a0d7,#984e9a)',eyebrow:'THE LAUGHTER DEPARTMENT',number:()=>config.laughingMoments,label:'times we made each other laugh.',comment:'Scientifically impossible to count.',micro:'Peer-reviewed by absolutely nobody.'},
+      {type:'metric',bg:'linear-gradient(145deg,#f5a4c6,#ce548b)',eyebrow:'FINANCIAL STATEMENT · URGENT',number:()=>config.iceCreamsOwed,label:'ice creams owed to you.',comment:'The national economy survived. My ice cream debt did not. 🍦',kind:'payment',micro:'Current payment status: pending.'},
+      {type:'split',bg:'linear-gradient(145deg,#8171f1,#4b3c9b)',eyebrow:'THE GREAT MEETING EXPERIMENT',title:'Our ability to make plans.',first:()=>config.meetingsPlanned,firstLabel:'times we planned to meet',second:()=>config.meetingsActual,secondLabel:'times we actually met',comment:()=>`${config.meetingsPlanned?Math.round(100*config.meetingsActual/config.meetingsPlanned):0}% success rate. Consistency is key.`},
+      {type:'split',bg:'linear-gradient(145deg,#f08c56,#b33d38)',eyebrow:'THE CINEMA DEPARTMENT',title:'Movie nights: the lost files.',first:()=>config.movieNightsPlanned,firstLabel:'movie nights planned',second:()=>config.movieNightsActual,secondLabel:'movie nights completed',comment:'We never managed to connect to the same server. The movie is still waiting.'},
+      {type:'split',bg:'linear-gradient(145deg,#69bd85,#286b58)',eyebrow:'MINECRAFT PERFORMANCE REVIEW',title:'A blocky little legacy.',first:()=>config.minecraftWorldsCreated,firstLabel:'worlds created',second:()=>config.minecraftWorldsBeaten,secondLabel:'worlds beaten',comment:'The Ender Dragon is still waiting. So are we.'},
+      {type:'metric',bg:'linear-gradient(145deg,#63c3d1,#276c91)',eyebrow:'ACADEMIC PLOT TWIST',number:()=>config.universitiesChanged,label:'university changed.',comment:'New campus. New chapter. Same very important person.',micro:'A plot development in the 2026 season.'},
+      {type:'metric',bg:'linear-gradient(145deg,#f3c66d,#b87935)',eyebrow:'A VERY SUSPICIOUS PATTERN',number:()=>config.disappearances,label:'times you disappeared.',comment:'Still under investigation.',micro:'The investigation remains open.'},
+      {type:'text',bg:'linear-gradient(145deg,#49346d,#27203e)',eyebrow:'SUBSCRIPTION STATUS',title:'Friendship subscription',main:'AUTOMATICALLY RENEWED.',comment:'No cancellation option was provided. Terms and conditions include unlimited inside jokes and occasional emotional support.',micro:'Renewal period: forever-ish.'},
+      {type:'award',bg:'linear-gradient(145deg,#edbb5c,#c56c45)',eyebrow:'THE MOST IMPORTANT AWARD',title:'Your top achievement of 2026...',award:'was being my dearest friend.',comment:'No competition. No nominations. The result was unanimous.'},
+      {type:'prediction',bg:'linear-gradient(145deg,#3e8b91,#23515f)',eyebrow:'2027 · EARLY FORECAST',title:'Predictions for next year',predictions:['Ice cream debt: probably increasing.','Times we meet: at least once. Please.','Movie nights: server connection pending.','Minecraft: the Ender Dragon should be worried.'],micro:'Forecast confidence: emotionally high.'},
+      {type:'interlude',bg:'linear-gradient(145deg,#302540,#171225)',eyebrow:'ONE LAST THING',title:'Before this year ends, there’s something I wanted to tell you.',comment:'Not everything that matters can be counted.'},
+      {type:'letter',bg:'linear-gradient(145deg,#352747,#171225)',eyebrow:'A LETTER FOR YOU',title:'And this is the part that matters most.'},
+      {type:'outro',bg:'linear-gradient(145deg,#503b77,#21182f)',eyebrow:'END OF THE 2026 REPORT',title:'See you next year?',subtitle:'Same friendship. New statistics. Hopefully more ice cream.'}
+    ];
+
+    const app=document.getElementById('app');
+    const music=document.getElementById('backgroundMusic');
+    let index=0,musicOn=false,started=false,toastTimer;
+    function showToast(message){let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';app.appendChild(el);}el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2800);}
+    async function toggleMusic(){
+      if(musicOn){music.pause();musicOn=false;const b=document.getElementById('musicButton');if(b){b.textContent='♫ Music off';b.setAttribute('aria-pressed','false');}return;}
+      music.src=config.music;
+      try{await music.play();musicOn=true;const b=document.getElementById('musicButton');if(b){b.textContent='♫ Music on';b.setAttribute('aria-pressed','true');}}
+      catch(error){showToast('Add a royalty-free music.mp3 file to the wrapped/ folder to enable the soundtrack.');}
+    }
+    function escapeText(value){return String(value??'');}
+    function getValue(value){return typeof value==='function'?value():value;}
+    function progressMarkup(){return `<div class="progress">${slides.map((_,i)=>`<span class="${i<index?'done':i===index?'current':''}"></span>`).join('')}</div>`;}
+    function slideBody(s){
+      if(s.type==='cover')return `<div class="eyebrow">${s.eyebrow}</div><h1 class="headline cover-title">${s.title}</h1><p class="subtitle">${s.subtitle}</p><div class="cover-stamp">${s.stamp}</div>`;
+      if(s.type==='metric'){
+        const number=escapeText(getValue(s.number));
+        let extra='';
+        if(s.kind==='payment')extra=`<div class="action-wrap"><button class="payment-button" id="paymentRequest">Request payment ↗</button><div class="payment-reply" id="paymentReply">Your request has been received. Unfortunately, the debtor is currently unavailable.</div></div>`;
+        return `<div class="eyebrow">${s.eyebrow}</div><span class="big-number">${number}</span><div class="metric-label">${s.label}</div><p class="comment">${s.comment}</p>${extra}${s.micro?`<div class="micro">${s.micro}</div>`:''}`;
+      }
+      if(s.type==='split')return `<div class="eyebrow">${s.eyebrow}</div><h2 class="headline" style="font-size:clamp(32px,8vw,49px)">${s.title}</h2><div class="split-grid"><div class="split-card"><div class="split-number">${escapeText(getValue(s.first))}</div><div class="split-label">${s.firstLabel}</div></div><div class="split-card"><div class="split-number">${escapeText(getValue(s.second))}</div><div class="split-label">${s.secondLabel}</div></div></div><p class="split-comment">${escapeText(getValue(s.comment))}</p>`;
+      if(s.type==='text')return `<div class="eyebrow">${s.eyebrow}</div><h2 class="headline" style="font-size:clamp(34px,9vw,58px)">${s.title}</h2><div class="status-line accent">${s.main}</div><p class="comment">${s.comment}</p><div class="micro">${s.micro}</div>`;
+      if(s.type==='award')return `<div class="eyebrow">${s.eyebrow}</div><h2 class="headline" style="font-size:clamp(34px,9vw,57px)">${s.title}</h2><div class="award"><span class="award-highlight">${s.award}</span></div><p class="comment">${s.comment}</p><div class="emoji-row">✦ ♡ ✦</div>`;
+      if(s.type==='prediction')return `<div class="eyebrow">${s.eyebrow}</div><h2 class="headline" style="font-size:clamp(37px,9vw,59px)">${s.title}</h2><div class="prediction-list">${s.predictions.map(x=>`<div class="prediction">${x}</div>`).join('')}</div><div class="micro">${s.micro}</div>`;
+      if(s.type==='interlude')return `<div class="eyebrow">${s.eyebrow}</div><h2 class="headline" style="font-size:clamp(38px,9vw,60px);line-height:1.05">${s.title}</h2><p class="subtitle">${s.comment}</p>`;
+      if(s.type==='letter')return `<div class="eyebrow">${s.eyebrow}</div><h2 class="headline" style="font-size:clamp(32px,8vw,49px)">${s.title}</h2><div class="photo-frame" id="photoFrame"><div class="photo-placeholder">Add her photo as<br><strong>photo.jpg</strong></div></div><div class="letter-title">A little letter</div><div class="letter-panel" id="letterPanel"></div>`;
+      if(s.type==='outro')return `<div class="eyebrow">${s.eyebrow}</div><h1 class="headline cover-title">${s.title}</h1><p class="subtitle">${s.subtitle}</p><div class="cover-stamp">TO BE CONTINUED · 2027</div>`;
+      return '';
+    }
+    function render(){
+      const s=slides[index];app.style.background=s.bg;
+      app.innerHTML=`${progressMarkup()}<div class="top-controls"><button class="music-button" id="musicButton" type="button" aria-pressed="${musicOn}">${musicOn?'♫ Music on':'♫ Music off'}</button></div><section class="slide">${slideBody(s)}</section><nav class="nav"><button class="back" id="backButton" ${index===0?'disabled':''}>← Back</button><button class="next" id="nextButton">${index===0?'Start the report →':index===slides.length-1?'↻ Replay':'Next →'}</button></nav>`;
+      document.getElementById('musicButton').addEventListener('click',toggleMusic);
+      document.getElementById('backButton').addEventListener('click',()=>go(-1));
+      document.getElementById('nextButton').addEventListener('click',()=>{
+        if(index===0&&!started){started=true;}
+        if(index===slides.length-1){index=0;started=false;render();return;}
+        go(1);
+      });
+      if(s.kind==='payment'){
+        document.getElementById('paymentRequest').addEventListener('click',()=>document.getElementById('paymentReply').classList.add('visible'));
+      }
+      if(s.type==='letter'){
+        const frame=document.getElementById('photoFrame');frame.innerHTML='';const img=document.createElement('img');img.src=config.photo;img.alt='A photograph of you';img.onerror=()=>{frame.innerHTML='<div class="photo-placeholder">Add her photo as<br><strong>photo.jpg</strong></div>';};frame.appendChild(img);
+        document.getElementById('letterPanel').textContent=config.letter;
+      }
+    }
+    function go(direction){index=Math.max(0,Math.min(slides.length-1,index+direction));render();}
+    let touchStartX=null;
+    app.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].clientX;},{passive:true});
+    app.addEventListener('touchend',e=>{if(touchStartX===null)return;const dx=e.changedTouches[0].clientX-touchStartX;if(Math.abs(dx)>65)go(dx<0?1:-1);touchStartX=null;},{passive:true});
+    document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+    render();
+  </script>
+</body>
+</html>
