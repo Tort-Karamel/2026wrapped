@@ -23,7 +23,42 @@
     .progress span.current{background:linear-gradient(90deg,#ffffff,#ffffff50)}
     .top-controls{position:absolute;z-index:7;top:32px;right:19px}
     .music-button{font-size:11px;padding:9px 12px;background:#130d2080;backdrop-filter:blur(10px)}
-    .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:82px clamp(24px,7vw,42px) 92px;overflow-y:auto;scrollbar-width:none}
+    .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 82px clamp(24px,7vw,42px) 92px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #ffffff80 transparent;
+    overscroll-behavior: contain;
+}
+
+/* Keep the entire letter slide scrollable */
+.slide:has(.letter-panel) {
+    justify-content: flex-start;
+}
+
+.slide:has(.letter-panel) > * {
+    flex-shrink: 0;
+}
+
+/* Visible scrollbar on the entire card */
+.slide::-webkit-scrollbar {
+    display: block;
+    width: 6px;
+}
+
+.slide::-webkit-scrollbar-thumb {
+    background: #ffffff80;
+    border-radius: 10px;
+}
+
+.slide::-webkit-scrollbar-track {
+    background: transparent;
+}
     .slide::-webkit-scrollbar{display:none}
     .eyebrow{font-size:10px;font-weight:800;letter-spacing:.23em;text-transform:uppercase;color:#ffffffc9;line-height:1.5;margin-bottom:20px;opacity:0;animation:fadeUp .65s .08s forwards}
     .headline{font-size:clamp(38px,10vw,66px);font-weight:900;letter-spacing:-.065em;line-height:.98;margin:0 0 18px;max-width:100%;opacity:0;animation:fadeUp .75s .22s forwards}
@@ -78,7 +113,26 @@
     display: block;
 }
     .photo-placeholder{width:100%;height:100%;display:grid;place-items:center;padding:18px;text-align:center;font:12px/1.5 system-ui,sans-serif;color:#fff}
-    .letter-panel{width:100%;max-width:430px;max-height:38vh;overflow:auto;white-space:pre-wrap;text-align:left;background:#fff9ed;color:#554451;border-radius:5px;padding:22px 21px;box-shadow:0 18px 45px #0004;font:15px/1.75 Georgia,serif;margin:0 auto;opacity:0;animation:fadeUp .8s .75s forwards}
+    .letter-panel {
+    width: 100%;
+    max-width: 430px;
+    max-height: none;
+    overflow: visible;
+    flex: 0 0 auto;
+
+    white-space: pre-wrap;
+    text-align: left;
+    background: #fff9ed;
+    color: #554451;
+    border-radius: 5px;
+    padding: 22px 21px;
+    box-shadow: 0 18px 45px #0004;
+    font: 15px/1.75 Georgia, serif;
+    margin: 0 auto;
+
+    opacity: 0;
+    animation: fadeUp .8s .75s forwards;
+}
     .letter-title{text-align:center;font:italic 25px Georgia,serif;color:#8a5570;margin:0 0 15px;opacity:0;animation:fadeUp .7s .55s forwards}
     .nav{position:absolute;z-index:6;bottom:19px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
     .nav button{min-width:104px}
@@ -95,7 +149,7 @@
                              .photo-frame {
     width: min(48vw, 180px);
     height: min(64vw, 240px);
-}.letter-panel{max-height:30vh}}
+}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
     
   </style>
@@ -108,7 +162,7 @@
     const config = {
       photo: 'photo.jpg',
       music: 'music.mp3',
-      letter: `Dear Bibi, \n\nThis year was one of my best years, and You are one big reasons for that. I want to say Thank you for coming to my life. I cherish our friendship with all my heart. I love our 3am talks about nothing. when we talk, you make me feel heard, and i know i can tell anything without being judged as u are very comforting person. You are the most beautiful person i've ever met, both inside and outside. You are also one of the most intelligent people i've ever known, you have one of the most interesting thoughts, which i just adore. I love it when you challenge my beliefs, my thoughts and also never pretend that you know everything, that you always honest about things that u don't know, but when you know something, you know A LOT about it, and i love listening to you talking about it, be it the economy in japan or the character's love life in tomodaschi (i hope i spelled it right). I adore that u are a very responsible person, who takes good care of the family and friends. Also that's the reason i was never upset when u wouldn't reply for a long time(that sometimes it was really long), its cuz i know that you still care about ur friends. I just love ur optimism and the way you always find something good about anything, that every time i tell u something you can always cheer me up. \n For the coming year, I wish you the best of everything this life can offer: health(the most important, never get sick), friends, i wish you only get them more and more, and of course a lot of money. I also wish next year we finally meet. and last but not least, i wish we are always gonna stay friends, and no matter what happens i would know that i have one really cool, really smart and super funny friend BIBI.\n\n  with Love Kanimet \n\nHappy New Year!`,
+      letter: `Dear Bibi, \n\nThis year was one of my best years, and You are one big reasons for that. I want to say Thank you for coming to my life. I cherish our friendship with all my heart. I love our 3am talks about nothing. when we talk, you make me feel heard, and i know i can tell anything without being judged as u are very comforting person. You are the most beautiful person i've ever met, both inside and outside. You are also one of the most intelligent people i've ever known, you have one of the most interesting thoughts, which i just adore. I love it when you challenge my beliefs, my thoughts and also never pretend that you know everything, that you always honest about things that u don't know, but when you know something, you know A LOT about it, and i love listening to you talking about it, be it the economy in japan or the character's love life in tomodaschi (i hope i spelled it right). I adore that u are a very responsible person, who takes good care of the family and friends. Also that's the reason i was never upset when u wouldn't reply for a long time(that sometimes it was really long), its cuz i know that you still care about ur friends. I just love ur optimism and the way you always find something good about anything, that every time i tell u something you can always cheer me up. \nFor the coming year, I wish you the best of everything this life can offer: health(the most important, never get sick), friends, i wish you only get them more and more, and of course a lot of money. I also wish next year we finally meet. and last but not least, i wish we are always gonna stay friends, and no matter what happens i would know that i have one really cool, really smart and super funny friend BIBI.\n\nwith LoveKanimet \n\nHappy New Year!`,
       messagesSent: '8667',
       laughingMoments: '∞',
       disappearances: '67',
